@@ -1,0 +1,431 @@
+ /* Globalna poprawka uniemożliwiająca przewijanie w poziomie */
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: #333;
+    background-color: #f0f0f0;
+    position: relative;
+}
+
+/* --- Kolorystyka --- */
+:root {
+    --bottle-green: #004d40;
+    --dark-green-accent: #00382e;
+    --sunflower-yellow: #ffc107;
+    --bright-yellow: #ffd700;
+    --black: #1a1a1a;
+    --white: #ffffff;
+    --light-cream: #fffbeb;
+}
+
+/* --- Navbar --- */
+.navbar {
+    background-color: var(--bottle-green) !important;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+.navbar-brand, .nav-link {
+    color: var(--white) !important;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+.navbar-brand {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.2rem, 5vw, 1.8rem) !important;
+}
+.nav-link:hover, .navbar-brand:hover {
+    color: var(--sunflower-yellow) !important;
+}
+.navbar-toggler {
+    border-color: var(--sunflower-yellow);
+}
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 193, 7, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* --- Hero Section & Countdown --- */
+#hero {
+    min-height: 100vh;
+    background: linear-gradient(rgba(0, 77, 64, 0.7), rgba(0, 56, 46, 0.9)), url('placeholder.png') no-repeat center center;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--white);
+    padding: 20px;
+    position: relative;
+}
+#hero::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: radial-gradient(var(--sunflower-yellow) 1px, transparent 1px);
+    background-size: 25px 25px;
+    opacity: 0.05;
+}
+.hero-content {
+    animation: fadeInZoom 2s ease-out forwards;
+    z-index: 1;
+}
+@keyframes fadeInZoom {
+    0% { opacity: 0; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1); }
+}
+#countdown-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: var(--bright-yellow);
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    animation: slideInUp 1s 0.5s ease-out forwards;
+    opacity: 0;
+}
+#countdown {
+    font-size: clamp(1rem, 20vw, 1rem);
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+#countdown > div {
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 10px 15px;
+    border-radius: 10px;
+    min-width: 80px;
+    animation: popIn 1s 1s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+    opacity: 0;
+    transform: scale(0.5);
+}
+#countdown > div span {
+    display: block;
+    font-size: 1rem;
+    font-weight: normal;
+    color: var(--sunflower-yellow);
+}
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.5); }
+    100% { opacity: 1; transform: scale(1); }
+}
+@keyframes slideInUp {
+    0% { opacity: 0; transform: translateY(50px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Sections --- */
+.section {
+    padding: 80px 20px;
+    text-align: center;
+}
+.section-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    color: var(--bottle-green);
+    margin-bottom: 40px;
+    position: relative;
+    display: inline-block;
+}
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--sunflower-yellow);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+#informacje, #lista-stolikow, #ksiega-gosci {
+    background-color: var(--light-cream);
+}
+#jak-dojade {
+    background-color: var(--white);
+}
+
+/* --- Animowana Księga Gości --- */
+.add-entry-container {
+    margin-bottom: 2rem;
+}
+.book-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2rem;
+    perspective: 2500px;
+}
+.book {
+    width: 90vw;
+    max-width: 800px;
+    height: 65vh;
+    max-height: 600px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+    cursor: pointer;
+}
+.page {
+    width: 50%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform-origin: left;
+    transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+    transform-style: preserve-3d;
+}
+.page.flipped {
+    transform: rotateY(-180deg);
+}
+.page-front, .page-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    background: var(--white);
+    border: 1px solid #ccc;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow: hidden;
+}
+.page-back {
+    transform: rotateY(180deg);
+    background-color: #fdfdfd;
+}
+.page .page-content {
+    width: 100%;
+    height: 100%;
+    padding: 1rem;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+.page-content .guest-name {
+    font-family: 'Dancing Script', cursive;
+    color: var(--bottle-green);
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    border-bottom: 2px solid var(--sunflower-yellow);
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+.page-content .guest-message {
+    flex-grow: 1;
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    line-height: 1.6;
+}
+.page-content .entry-date {
+    font-size: 0.7rem;
+    color: #888;
+    text-align: right;
+    margin-top: auto;
+    padding-top: 10px;
+}
+.front-cover {
+    background-color: var(--dark-green-accent);
+    color: var(--white);
+    font-family: 'Dancing Script', cursive;
+}
+.front-cover h3 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--sunflower-yellow);
+}
+.navigation-controls {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+#page-counter {
+    font-weight: bold;
+    color: var(--bottle-green);
+}
+
+/* --- Rozwijany tekst --- */
+.message-container.collapsed .guest-message {
+    max-height: 15vh;
+    overflow: hidden;
+    position: relative;
+}
+.message-container.collapsed .guest-message::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: linear-gradient(to top, white, rgba(255,255,255,0));
+}
+.read-more-btn {
+    background: none;
+    border: none;
+    color: var(--bottle-green);
+    font-weight: bold;
+    cursor: pointer;
+    padding: 5px 0;
+    text-decoration: underline;
+}
+
+/* --- Polaroid Effect --- */
+.polaroid {
+    background: white;
+    padding: 15px 15px 45px 15px;
+    border: 1px solid #ddd;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    margin: 20px auto;
+    width: 80%;
+    max-width: 250px;
+    transition: transform 0.3s;
+}
+.polaroid:hover {
+    transform: scale(1.05) rotate(3deg) !important;
+}
+.polaroid img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.rotate-left { transform: rotate(-5deg); }
+.rotate-right { transform: rotate(5deg); }
+
+/* --- Dodawanie zdjęć w Księdze Gości --- */
+.photo-options {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+/* Style dla przycisków wyboru zdjęcia */
+.photo-options .btn {
+    flex: 1;
+    background-color: var(--sunflower-yellow);
+    color: var(--bottle-green);
+    border-color: var(--sunflower-yellow);
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+.photo-options .btn:hover {
+    background-color: var(--bright-yellow);
+    color: var(--dark-green-accent);
+    border-color: var(--bright-yellow);
+}
+#photo-preview-container {
+    position: relative;
+    display: inline-block;
+    max-width: 200px;
+}
+#photo-preview {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 2px solid var(--bottle-green);
+}
+#remove-photo-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    padding: 0.25rem 0.5rem;
+}
+#cameraModal .modal-body {
+    padding: 0;
+    position: relative;
+    background-color: #000;
+}
+#camera-feed {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+#cameraModal .modal-footer {
+    justify-content: center;
+}
+#capture-photo-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 5px solid white;
+    background-color: #dc3545;
+    transition: background-color 0.2s;
+}
+#capture-photo-btn:hover {
+    background-color: #c82333;
+}
+
+
+/* --- Pozostałe style (bez zmian) --- */
+.map-container { position: relative; overflow: hidden; padding-top: 56.25%; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); margin-top: 30px; }
+.map-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+.directions-text { text-align: left; line-height: 1.8; color: var(--black); }
+.directions-text h4 { color: var(--bottle-green); font-weight: bold; margin-top: 20px; }
+#guestbook-form { max-width: 700px; margin: 0 auto; padding: 20px; background-color: var(--white); border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: left; }
+.form-label { font-weight: bold; color: var(--bottle-green); }
+
+/* ZMIANA: Styl dla przycisku "Dodaj wpis" w formularzu - teraz celuje w ID */
+#guestbookSubmitBtn {
+    background-color: var(--bottle-green);
+    color: var(--white);
+    border-color: var(--dark-green-accent);
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+#guestbookSubmitBtn:hover {
+    background-color: var(--dark-green-accent);
+    border-color: var(--dark-green-accent);
+}
+
+.modal-header { background-color: var(--bottle-green); color: var(--white); }
+.modal-header .btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
+.modal-content { border-radius: 10px; border: 2px solid var(--sunflower-yellow); }
+#scrollToTopBtn { display: block; position: fixed; bottom: 30px; right: 30px; z-index: 1030; border: none; outline: none; background-color: var(--sunflower-yellow); color: var(--bottle-green); cursor: pointer; padding: 12px 15px; border-radius: 50%; font-size: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); transition: background-color 0.3s, transform 0.3s; }
+#scrollToTopBtn:hover { background-color: var(--bright-yellow); transform: scale(1.1); }
+footer { background-color: var(--dark-green-accent); color: var(--light-cream); padding: 30px 0; text-align: center; }
+footer p { margin-bottom: 0; }
+footer a { color: var(--sunflower-yellow); text-decoration: none; }
+footer a:hover { color: var(--bright-yellow); text-decoration: underline; }
+[data-aos] { transition-property: transform, opacity; }
+.sunflower-icon { width: 50px; height: 50px; fill: var(--sunflower-yellow); margin: 0 auto 20px; }
+.seating-plan-grid-container { background-color: #fff; border: 1px solid #ddd; padding: 1rem; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); display: grid; grid-template-areas: "bar bar bar" "entrance tables toilets" "dance-floor dance-floor dance-floor"; grid-template-columns: 2vw 1fr 2vw; grid-template-rows: auto 1fr auto; gap: clamp(0.5rem, 1.5vw, 1rem); }
+.grid-area { grid-area: tables; display: flex; flex-direction: column; align-items: center; gap: 2rem; }
+.three-tables-wrapper { display: flex; justify-content: center; gap: 4vw; width: 100%; }
+.grid-label { display: flex; justify-content: center; align-items: center; text-align: center; padding: 1px; background-color: #f8f9fa; border-radius: 8px; font-weight: bold; color: #6c757d; min-height: 30px; font-size: clamp(0.5rem, 1.25vw, 1rem); }
+.area-bar { grid-area: bar; }
+.area-dance-floor { grid-area: dance-floor; }
+.area-entrance { grid-area: entrance; writing-mode: vertical-rl; text-orientation: mixed; }
+.area-toilets { grid-area: toilets; writing-mode: vertical-rl; text-orientation: mixed; }
+.table-wrapper { display: flex; flex-direction: column; align-items: center; }
+.seating-table-row { display: flex; justify-content: center; gap: clamp(1px, 0.2vw, 2px); flex-wrap: wrap; }
+.table-name { width: 100%; text-align: center; font-weight: bold; margin-bottom: 0.5rem; color: var(--bottle-green); font-size: clamp(0.6rem, 1.5vw, 1.2rem); }
+.pm-table-wrapper { display: flex; gap: 0.5rem; align-items: center; flex-direction: column; margin-bottom: 2rem; }
+.seat-group { display: flex; flex-direction: column; gap: clamp(1px, 0.2vw, 2px); }
+.seat { background-color: #e9ecef; border: 1px solid #ced4da; border-radius: 5px; display: flex; justify-content: center; align-items: center; font-weight: bold; color: #495057; transition: all 0.3s ease; width: clamp(22px, 6vw, 45px); height: clamp(22px, 6vw, 45px); font-size: clamp(0.5rem, 2.5vw, 1rem); }
+.seat.highlighted-seat { background-color: var(--sunflower-yellow); color: var(--bottle-green); border-color: var(--bottle-green); transform: scale(1.2); box-shadow: 0 0 15px rgba(255,193,7,0.8); }
+#seating-result { min-height: 24px; font-size: 1.2rem; font-weight: bold; color: var(--bottle-green); }
+
+/* Spinner for loading */
+#loadingEntriesMsg { text-align: center; color: var(--bottle-green); }
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(0, 77, 64, 0.2);
+    border-top-color: var(--bottle-green);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
